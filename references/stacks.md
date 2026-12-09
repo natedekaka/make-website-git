@@ -11,7 +11,7 @@ bukan yang paling baru.
 | **Astro + Tailwind CSS** ⭐ default | Landing/situs artikel/blog yang "hidup": konten dari file Markdown, banyak halaman, perlu pencarian/tema interaktif | GitHub Pages via GitHub Actions build | Persis pola omarchy.org; konten dibaca saat build, hasil akhir HTML statis |
 | **HTML/CSS/JS murni** | Situs sangat sederhana (1–3 halaman, tanpa artikel dari file), atau menghindari Node sama sekali | GitHub Pages langsung dari folder/branch | Tanpa build step; artikel dikelola manual di HTML — cepat lelah untuk blog |
 | Next.js / React penuh | Aplikasi web kompleks di sisi klien (state berat, routing aplikasi) | Perlu pertimbangan khusus | Overkill untuk landing/artikel; jangan dipilih hanya karena "modern" |
-| Laravel + Blade | Butuh login, database, komentar, presensi, CRUD multi-pengguna | Server (debian6) — **bukan** skill ini | Dikerjakan skill `laravel-webapp`; di sini cukup arahkan |
+| Laravel + Blade | Butuh login, database, komentar, presensi, CRUD multi-pengguna | Server pengguna — **bukan** skill ini | Dikerjakan skill backend seperti `laravel-webapp` bila tersedia di mesin pengguna; di sini cukup arahkan |
 
 ## Mode default: Astro + Tailwind (pola omarchy.org)
 
@@ -23,6 +23,7 @@ interaktivitas ditambahkan sebagai islands hanya di bagian yang perlu.
 ### Menyiapkan proyek (ringkas, versi perintah resmi)
 
 ```bash
+# di folder kerja pilihan pengguna (contoh di mesin penulis: ~/Work)
 cd ~/Work
 npm create astro@latest <nama-situs>   # pilih TypeScript, template kosong/blog
 cd <nama-situs>
@@ -32,9 +33,9 @@ npm run dev                            # pratinjau lokal
 npm run build                          # hasil statis di dist/
 ```
 
-Node di laptop pemilik skill sudah tersedia (v26 terverifikasi
-2026-12-09); CI GitHub memakai Node 24 seperti pola omarchy.org — hasil
-build statisnya tidak bergantung pada versi itu.
+Periksa `node -v` di mesin pengguna (butuh Node LTS modern); CI GitHub
+memakai Node 24 seperti pola omarchy.org — hasil build statisnya tidak
+bergantung pada versi persis itu.
 
 ### Struktur konten yang disiapkan sejak scaffold
 

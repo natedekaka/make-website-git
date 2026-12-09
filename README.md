@@ -24,6 +24,11 @@ Lalu mulai sesi agent baru dan minta, misalnya: *"buat website pribadi
 di GitHub untuk artikel pembelajaran"* — agent akan memuat skill ini
 dari deskripsi & triggers di `SKILL.md`.
 
+Pengguna OpenCode yang tidak memakai `~/.agents/skills` dapat
+menautkan folder hasil clone dari
+`~/.config/opencode/skills/make-website-git` ke folder skill ini
+(symlink) sebagai alternatif lokasi global OpenCode.
+
 ## Isi repo
 
 | Berkas | Fungsi |

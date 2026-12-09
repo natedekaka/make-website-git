@@ -1,5 +1,19 @@
 # Changelog — skill make-website-git
 
+## v1.2 — 2026-12-09 — Universalisasi untuk pengguna lain
+
+- Konteks khusus mesin penulis digeneralisasi menjadi kondisional/contoh:
+  path materi existing (`~/Work/bahan-belajar-informatika-xi/`),
+  folder kerja proyek (dulu `~/Work/...` sebagai default), nama server
+  lokal (dulu "debian6"), dan versi Node mesin penulis (dulu "v26
+  terverifikasi") kini ditulis sebagai contoh atau diganti instruksi
+  periksa (`node -v`, tanyakan pada intake).
+- `README.md`: tambah alternatif pemasangan via symlink untuk pengguna
+  OpenCode di `~/.config/opencode/skills/`.
+- Spesialisasi `learning-articles.md` ditegaskan opsional: pemakai
+  non-guru boleh mengadaptasi taksonomi/template-nya atau mengabaikannya.
+- Entri CHANGELOG lama tetap apa adanya sebagai catatan historis.
+
 ## v1.1 — 2026-12-09 — Rename
 
 - ID/nama skill diganti dari `make-website` menjadi `make-website-git`

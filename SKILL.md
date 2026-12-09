@@ -24,12 +24,12 @@ inti tetap di file ini, detail teknis per topik tinggal di `references/`,
 dan setiap situs referensi baru cukup ditambah satu kartu gaya di
 `references/styles/`.
 
-Pemilik skill = guru Informatika SMA; website pertama yang dituju adalah
-situs artikel pembelajaran Informatika (kelas X–XII), dengan materi kelas
-XI yang sudah ada di `~/Work/bahan-belajar-informatika-xi/` sebagai calon
-isi awal. Aturan dan template khususnya ada di
-`references/learning-articles.md` — baca file itu bila website-nya situs
-pembelajaran.
+Skill ini lahir dari kebutuhan guru Informatika SMA. Pemakai yang
+berprofesi guru dapat memakai spesialisasi artikel pembelajaran
+(kelas X–XII) di `references/learning-articles.md` — baca file itu bila
+website-nya situs pembelajaran. Materi existing di mesin pengguna (bila
+ada) adalah calon isi awal setelah dikonfirmasi pada intake; jangan
+mengasumsikan path tertentu ada di mesin pengguna.
 
 ## Aturan keras
 
@@ -90,8 +90,8 @@ format di `references/styles/README.md`, dan catat penambahannya di
 
 ### 4. Scaffold proyek
 
-- Default: **Astro + Tailwind CSS + TypeScript** di folder proyek
-  `~/Work/<nama-situs>/` (detail perintah & struktur di
+- Default: **Astro + Tailwind CSS + TypeScript** di folder kerja
+  pengguna (mis. `~/Work/<nama-situs>/` di mesin penulis; detail perintah & struktur di
   `references/stacks.md`). Interaktivitas seperlunya saja sebagai
   *islands* (tema, pencarian); sisanya HTML statis hasil build.
 - Pilihan ringan: **HTML/CSS/JS murni** (tanpa langkah build) bila isi

@@ -13,9 +13,9 @@ satu situs, bukan mesin multi-bahasa milik omarchy.org.
 | Situs pribadi pemilik (satu orang) | `<username>.github.io` | `https://<username>.github.io/` |
 | Situs proyek/terpisah | nama bebas, mis. `website-informatika` | `https://<username>.github.io/<repo>/` |
 
-Untuk guru pemilik skill, pilihan naturalnya repo
+Untuk situs pribadi perorangan, pilihan naturalnya repo
 `<username>.github.io` — satu repo pribadi untuk semua artikelnya.
-Username GitHub pemilik **wajib ditanyakan** pada intake; jangan
+Username GitHub pengguna **wajib ditanyakan** pada intake; jangan
 mengarang.
 
 ## 2. Isi repo minimal

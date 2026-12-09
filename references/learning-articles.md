@@ -1,10 +1,9 @@
 # Situs Artikel Pembelajaran Informatika SMA
 
-Spesialisasi skill ini untuk pemiliknya: guru Informatika SMA yang situs
-pribadinya (di GitHub) berisi **artikel pembelajaran** — bukan berita
-umum dan bukan sistem sekolah. Konteks ini diputuskan pemilik skill pada
-9 Desember 2026 dan tercatat di sini agar tidak ditanya ulang setiap
-proyek, kecuali bila pemiliknya berubah pikiran.
+Spesialisasi opsional skill ini untuk pemakai yang guru Informatika SMA
+dan situs pribadinya (di GitHub) berisi **artikel pembelajaran** — bukan
+berita umum dan bukan sistem sekolah. Pemakai lain dapat mengadaptasi
+taksonomi & templatenya, atau mengabaikan file ini sama sekali.
 
 ## Model konten: satu artikel = satu file Markdown
 
@@ -54,13 +53,14 @@ wajib ditanyakan pada intake langkah 1.
 Struktur folder situs mengikuti `kelas` pada frontmatter, bukan nama
 elemen — elemen cukup menjadi nilai `topik`.
 
-## Calon isi pertama (aset existing pemilik skill)
+## Calon isi pertama: konversi aset existing pengguna bila ada
 
-`~/Work/bahan-belajar-informatika-xi/` berisi materi kelas XI yang
-sudah tersegmentasi: `src/part1.md`, `src/part2.md`, `src/part3.md`
-(+ hasil `bahan-belajar-informatika-xi.html`/`.pdf` dari `build.py`).
-Rencana migrasi bila disetujui pada tahap pembuatan website (bukan
-bagian dari pembuatan skill ini):
+Contoh dari mesin penulis skill: materi kelas XI di
+`~/Work/bahan-belajar-informatika-xi/` sudah tersegmentasi menjadi
+`src/part1.md`, `src/part2.md`, `src/part3.md` (+ hasil `.html`/`.pdf`
+dari `build.py`). Di mesin pengguna lain, cari materi sejenis —
+lokasinya **ditanyakan pada intake, jangan diasumsikan sama**.
+Rencana migrasi generiknya bila disetujui pada tahap pembuatan website:
 
 1. Baca ketiga file sumber, pecah per subtopik menjadi artikel-artikel
    `content/artikel/<bulan>/`, lengkapi frontmatter-nya.
