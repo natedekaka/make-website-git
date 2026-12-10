@@ -54,6 +54,20 @@ Keputusan pendamping v1 (dari persetujuan pemilik skill):
 - Kedalaman v1: dokumen referensi; template starter Astro dan script
   crawl otomatis menyusul sebagai fase 2.
 
+## v2.0 — 2026-12-11 — Modernisasi fitur CSS & Layout (CSS nesting, container queries, tema toggle, aspect-ratio)
+
+- Fitur utama: CSS nesting aktif otomatis di Tailwind CSS v4 dan Astro 4 — komponen boleh menulis selector bersarang `.card { & .title { ... } }` hasil build di-transpile ke CSS umum.
+- Container queries (opsional): tambahan `container-type: inline-size` di root dan `@container` di stylesheet untuk layout responsif berdasarkan lebar komponen (jika aktif di build).
+- Sistem tema toggle: tambahan tombol/manual toggle menyimpan pilihan ke `localStorage` kunci `site-theme` dan menerapkan melalui variabel CSS `--color-bg`, `--color-text` di seluruh komponen.
+- Gambar dengan `aspect-ratio` native: tiap `<img>` gunakan `aspect-ratio: 16 / 9` di variabel CSS + `object-fit: cover` untuk crops konsistent; hindari CLS.
+- `prefers-reduced-motion` sistemik: root `:root { -- ReducedMotion: reduce; }` lalu `@media (prefers-reduced-motion: reduce) { ... }` mematikan animasi non-essential di seluruh situs.
+- Import map bawaan Astro 4: `<script type="importmap">` di `head` untuk manajemen modulen JS yang lebih jelas.
+- Core Web Vitals monitoring: build menghasilkan `performance.json` ringkasan (LCP, CLS, FID) — periksa output lalu catat ke checklist QA.
+- Gambar WebP/AVIF otomatis: Astro mengubah `<img>` ke format modern dengan fallback JPEG/PNG; gunakan `placeholder` dan `loading="lazy"` bawaan.
+- QA checklist diperbarui: penambahan verifikasi CSS nesting, prefers-reduced-motion, aspect ratio, container queries (jika digunakan), tema toggle.
+- Referensi diperbarui: `references/stacks.md`, `references/qa-checklist.md`, `references/learning-articles.md`, `references/analyze-reference.md` semua diperbaharui untuk v2.
+- SKILL.md diperbarui: aturan keras, workflow, dan fitur unggulan v2 ditambahkan.
+
 ## Rencana fase 2 (belum dikerjakan)
 
 - Template starter Astro minimal di `templates/starter/` (situs artikel

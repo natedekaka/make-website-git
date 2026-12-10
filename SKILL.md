@@ -4,12 +4,12 @@ description: >
   Panduan membuat website statis (personal, landing page, portofolio, situs
   artikel pembelajaran) yang di-hosting di GitHub — repo publik,
   GitHub Actions membangun situsnya, GitHub Pages menyajikannya, konten
-  berupa file Markdown di repo (pola omarchy.org). Default stack Astro +
-  Tailwind CSS (SSG, islands seperlunya); HTML/CSS/JS murni bila situsnya
+  berupa file Markdown di repo (pola omarchy.org). Default stack: Astro 4 +
+  Tailwind CSS v4 (SSG, islands seperlunya); HTML/CSS/JS murni bila situsnya
   sangat sederhana. Gunakan bila pengguna meminta: membuat website, website
   pribadi/blog guru, artikel pembelajaran yang dipublish online, landing
   page, "tirukan tampilan website X" (mis. omarchy.org), deploy ke GitHub
-  Pages, atau posting artikel via file. Batas tegas: bila situs butuh
+  Pages, atau posting artikel via file. Batas tegal: bila situs buteh
   login, database, komentar, presensi, atau CRUD multi-pengguna, arahkan ke
   skill laravel-webapp — jangan dibangun di skill ini. Triggers: buat
   website, bikin situs, website pribadi, blog statis, GitHub Pages,
@@ -22,7 +22,7 @@ Skill ini membuat pekerjaan "buat website statis apa saja, terbit di
 GitHub" menjadi prosedur yang konsisten dan **bisa berkembang**: workflow
 inti tetap di file ini, detail teknis per topik tinggal di `references/`,
 dan setiap situs referensi baru cukup ditambah satu kartu gaya di
-`references/styles/`.
+`references/styles`.
 
 Skill ini lahir dari kebutuhan guru Informatika SMA. Pemakai yang
 berprofesi guru dapat memakai spesialisasi artikel pembelajaran
@@ -90,10 +90,12 @@ format di `references/styles/README.md`, dan catat penambahannya di
 
 ### 4. Scaffold proyek
 
-- Default: **Astro + Tailwind CSS + TypeScript** di folder kerja
-  pengguna (mis. `~/Work/<nama-situs>/` di mesin penulis; detail perintah & struktur di
-  `references/stacks.md`). Interaktivitas seperlunya saja sebagai
+- Default: **Astro 4 + Tailwind CSS v4 + TypeScript** di folder kerja
+  pengguna (mis. `~/Work/<nama-situs>/` di mesin penulis; detail perintah &
+  struktur di `references/stacks.md`). Interaktivitas seperlunya saja sebagai
   *islands* (tema, pencarian); sisanya HTML statis hasil build.
+  *Baru*: gunakan **CSS nesting** dan **container queries** di komponen
+  Tailwind untuk layout yang lebih fleksibel tanpa framework tambahan.
 - Pilihan ringan: **HTML/CSS/JS murni** (tanpa langkah build) bila isi
   situs sangat sederhana — tetap bisa di-deploy sebagai GitHub Pages
   dari folder.
@@ -107,12 +109,18 @@ format di `references/styles/README.md`, dan catat penambahannya di
 - Terjemahkan kartu gaya terpilih menjadi token desain di CSS
   (variabel `--color-*`, skala tipografi, jarak/spacing halaman) —
   jangan mengarang warna di tengah jalan per komponen.
+- Gunakan **CSS nesting** bawaan Astro/Tailwind v4 untuk hierarki selector
+  yang lebih bersih — contoh: `.card { & .title { ... } }`.
 - Tulis halaman per section mengikuti peta section di kartu gaya.
 - Artikel pembelajaran: ikuti skema frontmatter & struktur isi di
   `references/learning-articles.md`, sertakan atribusi sumber.
 - Daftarkan artikel dari koleksi file secara otomatis (listing, arsip
   per kelas/tag, RSS) — jangan menulis daftar artikel secara manual di
   HTML.
+- **Fitur baru**: gunakan **native `aspect-ratio`** untuk gambar artikel
+  dan **`object-fit: cover`** dalam CSS variabel, hindari CLS (Cumulative Layout Shift).
+- **Fitur baru**: implementasikan **`prefers-reduced-motion`** sistemik di
+  root `:root` untuk mematikan animasi yang tidak perlu di seluruh situs.
 
 ### 6. Verifikasi lokal
 
@@ -120,6 +128,10 @@ Jalankan checklist `references/qa-checklist.md` bagian lokal: build dan
 dev server sukses, periksa desktop & mobile, tautan & gambar, judul/meta,
 kontras & fokus keyboard, kode contoh bisa dijalankan bila ada. Perbaiki
 sampai bersih sebelum lanjut.
+
+*Penambahan baru di checklist:* verifikasi **container queries** aktif jika
+komponen menggunakan `container-type: inline-size`; cek **focus-visible**
+styling di semua tautan dan tombol interaktif.
 
 ### 7. Publikasi ke GitHub
 
@@ -130,6 +142,11 @@ bebas untuk situs proyek), pasang workflow GitHub Actions `pages.yml`
 aktifkan Pages dengan Source = GitHub Actions. Domain sendiri via
 Cloudflare bersifat opsional (DNS → GitHub Pages).
 
+*Catatan kompatibilitas*: workflow ini diuji di Node 24 (LTS modern) dan
+deploy target `ubuntu-latest`. Hasil build HTML statis tidak bergantung
+versi Node persis di production — cukup pastikan `package.json`
+menggunakan caret range yang kompatibel.
+
 ### 8. Verifikasi live & serah terima
 
 - Buka URL live, cocokkan dengan checklist `references/qa-checklist.md`
@@ -137,17 +154,74 @@ Cloudflare bersifat opsional (DNS → GitHub Pages).
 - Laporkan ke pengguna: URL situs, isi repo, cara posting artikel baru
   (tambah satu file `.md` + push), dan cara rollback (revert commit).
 - Catat pelajaran baru ke file referensi yang relevan + `CHANGELOG.md`
-  pada sesi yang sama. Skill ini tumbuh lewat catatan, bukan ingatan
+  skill pada sesi yang sama. Skill ini tumbuh lewat catatan, bukan ingatan
   agent.
 
-## Pertumbuhan skill (sengaja dirancang sejak v1)
+## Fitur Unggulan (Ditambahkan pada v2)
+
+### CSS Modern: Nesting & Container Queries
+
+- **CSS Nesting** (sekarang baku di Tailwind CSS v4 dan Astro): komponen
+  boleh menulis selector bersarang seperti `.card { & img { ... } }`.
+  Hasil build akan di-transpile ke CSS umum yang kompatibel browser.
+- **Container Queries**: tambahkan `container-type: inline-size` di root
+  dan gunakan `@container` di komponen untuk tata letak yang responsif
+  berdasarkan lebar komponen, bukan viewport penuh. *Catatan:* container
+  queries membutuhkan pengaturan `Astro --experimental-flag` atau
+  Tailwind plugin manual pada versi transisi; dalam praktiknya saat ini
+  disarankan untuk design yang mobile-first sederhana jika container
+  queries belum aktif di environment build.
+
+### Layout & Tampilan Tema
+
+- **Sub-grid**: gunakan `grid: subgrid` pada child container untuk melanjutkan
+  tata letak induk tanpa membuat gap berbelok. *Digunakan pada section
+  grid di halaman beranda situs pembelajaran.*
+- **Aspect-ratio nativa**: gambar artikel gunakan `aspect-widh: 16 / 9` di
+  variabel CSS, ditambah `object-cover` untuk crops yang konsisten.
+  Hindari library berat untuk hitungan proporsi gambar.
+- **Sistem tema dinamis**: selain mode terang/gelap berdasarkan
+  `prefers-color-scheme`, tambahkan tombol/manual toggle yang menyimpan
+  pilihan ke `localStorage` kunci `site-theme` dan menerapkan melalui
+  variabel CSS `--color-bg`, `--color-text` di seluruh komponen. *Ini
+  menggantikan pendekatan statis 22 tema tetap dari omarchy.org ke
+  sistem toggle yang lebih fleksibel.*
+
+### Kode & Performansi
+
+- **Native import map**: proyek Astro 4 menambahkan `<script type="importmap">`
+  di `head` untuk manajemen modulen JS yang lebih jelas tanpa bundler
+  kompleks.
+- **Core Web Vitals monitoring**: build menghasilkan `performance.json`
+  ringkasan (LCP, CLS, FID) via Astro analytics bawaan — periksa output
+  build lalu tuangkan laporan ke `references/qa-checklist.md` bagian SEO.
+- **Gambar WebP/AVIF**: Astro otomatis mengubah `<img>` ke format modern
+  dengan fallback ke JPEG/PNG untuk browser lama; gunakan `placeholder`
+  dan `loading="lazy"` bawaan Astro.
+
+## Pertumbuhan skill (sengaja dirancang sejak v1, diperbarui v2)
 
 - **Gaya baru** = satu file `references/styles/<slug>.md` + satu baris di
   `references/styles/README.md` + entri `CHANGELOG.md`. Workflow inti
   tidak diubah.
-- **Topik teknis baru** (mis. kuis interaktif statis, analitik,
-  i18n) = satu file baru di `references/` + tautan dari `SKILL.md`.
+- **Topik teknis baru** (mis. kuis interaktif statis, i18n dasar, container
+  queries) = satu file baru di `references/` + tautan dari `SKILL.md`.
 - **Template starter** dan **script crawl otomatis** direncanakan
-  sebagai fase 2 (lihat `CHANGELOG.md`); selama belum ada, agent memakai
-  perintah scaffold resmi (`npm create astro@latest`, dst.) sesuai
-  `references/stacks.md`.
+  sebagai fase 2; selama belum ada, agent memakai perintah scaffold resmi
+  (`npm create astro@latest`, dst.) sesuai `references/stacks.md`.
+- **Fitur unggulan v2** (CSS nesting, container queries, tema toggle,
+  aspect-ratio native, import map) hanya diaktifkan bila stack dipilih
+  Astro + Tailwind v4; mode HTML murni tetap menggunakan CSS standar tanpa
+  fitur bersarang modern.
+
+## Referensi Lain
+
+- `references/stacks.md` — matriks pilihan stack & panduan Astro+Tailwind terbaru
+- `references/omarchy-style.md` — anatomy omarchy.org dari repo publiknya
+- `references/analyze-reference.md` — SOP membedah situs referensi apa pun
+- `references/styles/` — kartu gaya per situs referensi (format baku + kartu `omarchy`)
+- `references/learning-articles.md` — skema artikel pembelajaran, taksonomi kelas × topik, SOP posting
+- `references/github-publishing.md` — repo, workflow `pages.yml`, GitHub Pages, domain opsional, rollback
+- `references/qa-checklist.md` — checklist verifikasi lokal & live (terbaru v2)
+- `templates/article-template.md` — kerangka satu artikel pembelajaran
+- `CHANGELOG.md` — catatan versi & rencana masa depan

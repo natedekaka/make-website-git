@@ -2,7 +2,7 @@
 
 Dipakai pada langkah 6 (lokal) dan 8 (live) workflow `SKILL.md`. Semua
 kotak relevan harus tercentang sebelum dilaporkan selesai; yang tidak
-berlaku ditandai "tidak berlaku" dengan alasannya, bukan dibiarkan
+berlaku ditandai "tidak berlaku" dengan alasanannya, bukan dibiarkan
 kosong.
 
 ## A. Build & kode (lokal)
@@ -17,6 +17,11 @@ kosong.
       terbit; tidak ada file sampah/backup yang ikut ter-commit.
 - [ ] `.gitignore` menutup `node_modules/`, folder hasil build, dan
       file rahasia apa pun; tidak ada secret/token di repo.
+- [ ] **CSS nesting** divalidasi: selector bersarang di kode sumber diubah
+      dengan benar ke CSS umum saat build (cek output `dist/`).
+- [ ] **prefers-reduced-motion** diverifikasi: root `:root` mengandung
+      variabel `-- ReducedMotion` dan aturan `@media (prefers-reduced-motion: reduce)`
+      bekerja di browser.
 
 ## B. Tampilan & pengalaman (lokal)
 
@@ -25,11 +30,17 @@ kosong.
 - [ ] Semua tautan internal & eksternal hidup; anchor section bekerja.
 - [ ] Gambar tampil dengan dimensi benar (tidak meloncat), `alt`
       bermakna — diagram wajib punya penjelasan teks pendamping.
+- [ ] **Aspek ratio gambar**: setiap `<img>` memiliki `aspect-ratio` yang
+      konsisten (biasanya 16/9) dan `object-fit: cover` bekerja sesuai
+      harapan di desktop & mobile.
 - [ ] Contoh kode dari artikel dijalankan dan hasilnya sesuai teks.
 - [ ] Pencarian artikel (bila ada) menemukan artikel dari judul, tag,
       dan isi; hasil kosong menampilkan pesan yang membantu.
 - [ ] Tema terang/gelap (bila ada): kontras teks ≥ ±4.5:1, pilihan
       bertahan setelah reload, `prefers-reduced-motion` dihormati.
+- [ ] **Sistem tema toggle**: jika ada toggle tema, pilihan disimpan ke
+      `localStorage` kunci `site-theme` dan menerapkan variabel CSS di
+      seluruh halaman setelah reload.
 
 ## C. SEO & metadata
 
@@ -38,16 +49,20 @@ kosong.
 - [ ] Satu `<h1>` per halaman; hierarki heading tidak meloncat.
 - [ ] URL artikel stabil (slug tidak diganti seenaknya setelah terbit —
       bila terpaksa, sediakan pengalihan).
+- [ ] **Performance metrics**: build menghasilkan ringkasan `performance.json`
+      (LCP, CLS, FID) — periksa output dan catat nilai di sisi live.
 
 ## D. After deploy (live)
 
 - [ ] URL live membuka, halaman utama & artikel terbaru tampil benar.
 - [ ] Ikon situs, RSS, dan sitemap terakses di URL publiknya.
-- [ ] Di ponsel sungguhan (atau mode perangkat browser): terbaca baik
+- [ ] Di ponsel sungguh (atau mode perangkat browser): terbaca baik
       dan tidak ada elemen tertutup header sticky.
 - [ ] Tab Actions GitHub: run terakhir sukses; environment
       `github-pages` menunjuk URL yang benar.
 - [ ] Domain kustom (bila ada): HTTPS valid, tanpa pengalihan ganda.
+- [ ] **Container queries** (jika digunakan di kode): komponen render
+      dengan benar lebar berbeda di browser devtools tanpa break layout.
 
 ## E. Serah terima
 
@@ -56,3 +71,6 @@ kosong.
       (revert), dan hal yang sengaja belum dikerjakan.
 - [ ] Pelajaran sesi ini dicatat ke `references/` terkait +
       `CHANGELOG.md` skill pada sesi yang sama.
+- [ ] Jika fitur v2 diaktifkan (CSS nesting, tema toggle, aspect-ratio):
+      catat fitur-fitur aktif tersebut dan verifikasi pengguna mengerti
+      cara menggunakannya.

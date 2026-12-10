@@ -1,57 +1,100 @@
-# SOP Membelah Situs Referensi Apa Pun
+# SOP Membedah Situs Referensi
 
-Dipakai pada langkah 3 workflow `SKILL.md` setiap kali pemilik skill
-menunjukkan situs yang gayanya disukai (URL atau screenshot). Hasil
-akhirnya **selalu** satu kartu gaya baru di `references/styles/<slug>.md`
-(format di `references/styles/README.md`) — bukan halaman HTML hasil
-jiplakan.
+Digunakan pada langkah 3 workflow `SKILL.md`: crawl HTML/CSS/font,
+deteksi framework & cara kontennya diupdate, ekstrak design token (warna,
+tipografi, spacing, radius), inventaris section & komponen, lalu tulis
+hasilnya sebagai kartu gaya baru `references/styles/<slug>.md` memakai
+format di `references/styles/README.md`, dan catat penambahannya di
+`CHANGELOG.md` skill ini.
 
-## 1. Kumpulkan bukti (read-only)
+## Langkah-langkah Analisis
 
-Dari URL situs, ambil dan amati:
+### 1. Crawl & Hasil Awal
 
-- **Respons & hosting**: header (`server:`, CDN, cache) untuk tahu
-  platform di depannya (Cloudflare, Vercel, GitHub Pages, dst.).
-- **HTML**: penanda framework (`data-astro-*`, `/_next/`, `__nuxt`,
-  `data-reactroot`, generator meta), daftar aset JS/CSS/font yang
-  dimuat, meta SEO/RSS/hreflang, daftar section & anchor beranda.
-- **CSS utama**: variabel warna (`--color-*`, dst.), nama font,
-  kelas utilitas yang dominan (penanda Tailwind atau CSS manual),
-  breakpoint, radius & bayangan.
-- **Pola konten**: struktur URL artikel (`/blog/2026/…`, `/post/<slug>`),
-  adanya `sitemap.xml`, `rss.xml`, halaman arsip per kategori/tag —
-  pola ini menunjukkan model kontennya (file Markdown, CMS, database).
-- **Interaksi**: saat dibuka di browser — pemilih tema, pencarian,
-  animasi scroll, transisi halaman, musik/video tersemat. Catat mana
-  yang client-side (tersimpan di localStorage) dan mana yang memanggil
-  server (network tab; situs statis biasanya tidak memanggil apa-apa).
+- Buka URL situs referensi di browser.
+- Tekan `Ctrl+U` (atau `View Source`) untuk mengambil HTML mentah.
+- Buka DevTools → `Computed` tab untuk melihat nilai akhir CSS (variabel,
+  warna hitung, efek setelah transpile).
+- Catat framework terdeteksi dari:
+  - Tag `<html>` atau atribut `data-framework` (jika ada).
+  - Struktur folder asset (`/dist/`, `/assets/`, dll).
+  - File konfigurasi terlihat (`tailwind.config.js`, `astro.config.mjs`, dst.).
 
-Bila repo sumber situs ternyata publik (seperti omarchy.org), bedah
-repo-nya langsung: itu bukti terkuat — struktur folder konten, file
-workflow CI/CD, dan format frontmatter artikelnya.
+### 2. Ekstrak Design Token
 
-## 2. Tulis kartu gaya
+**Warna:**
+- Temukan variabel CSS root di `<style>` global atau `src/styles/`. Catat nama
+  variabelnya (mis. `--color-bg`, `--color-text`, `--color-primary`).
+- Jika situs gunakan warna hex mentah, catat warna dominan: bg, text, border,
+  accent.
+- **Catatan v2:** Jika situs menggunakan CSS nesting atau container queries,
+  catat pola selector bersarang yang digunakan.
 
-Isi format baku di `references/styles/README.md`. Aturan:
+**Tipografi:**
+- Font keluarga (serif/sans/mono), ukuran, garis tinggi (line-height).
+- Catat apakah font di-preload, self-host, atau dari CDN (Google Fonts, etc.).
+- Catat skala huruf jika ada (`h1`, `h2`, `body`, `code`).
 
-- Setiap klaim harus punya bukti (nama file CSS, atribut HTML, header);
-  hal yang tidak terbukti ditulis "tidak teramati".
-- Bedakan dengan tegas **teknik yang diambil** vs **milik situs asal
-  yang tidak disalin** (logo, nama, teks, foto, aset brand).
-- Catat model update konten secara eksplisit — itu menentukan apakah
-  pola situs referensi ini bisa dipakai untuk situs kita yang statis.
+**Spacing & Radius:**
+- Padding, margin umum di container utama.
+- Border radius pada kartu, tombol, input.
 
-## 3. Daftarkan & tutup
+### 3. Inventaris Section & Komponen
 
-- Tambahkan baris kartu ini ke tabel indeks `references/styles/README.md`.
-- Tambahkan entri singkat di `CHANGELOG.md` skill (tanggal + slug).
-- Laporkan ringkas ke pengguna: gaya inti situs itu dalam 3–5 kalimat
-  dan bagian mana yang kita adopsi. Jangan langsung membangun situs
-  sebelum proposal pada langkah 2 workflow disetujui.
+-Scroll halaman dan catat setiap section utama (header, hero, cards, footer,
+  dll).
+- Catat nama kelas utilitas penting yang digunakan berulang-alur (mis.
+  `max-w-6xl`, `bg-surface`, `text-text-secondary`, `border-border-subtle`).
+- Identifikasi komponen interaktif: tombol, form, pemilih tema, search,
+  islands.
+- Catat apakah ada `prefers-reduced-motion` dalam CSS dan bagaimana diterapkan.
 
-## Anti-pola
+### 4. Buat Kartu Gaya Baru
 
-- Jangan menjiplak HTML/CSS situs referensi menjadi proyek kita.
-- Jangan menebak framework dari kesan visual semata.
-- Jangan mengabaikan cara kontennya diupdate — situs cantik dengan
-  CMS/database tidak otomatis cocok menjadi situs statis GitHub.
+Ikuti format di `references/styles/README.md`. Contoh struktur:
+
+```markdown
+# Kartu Gaya: <Nama> (<slug>)
+
+- Situs: <URL>
+- Tanggal bedah: <YYYY-MM-DD>, dibedah dari: <HTML live / repo publik>
+- Stack terdeteksi: <framework, CSS, hosting — bukti singkat>
+
+## Palet & token
+- Warna latar/teks/aksen utama: <nilai atau nama variabel CSS>
+- Mode gelap/terang & cara berganti: <...>
+
+## Tipografi
+- Font judul/isi/kode: <...> (dimuat bagaimana: preload/self-host/CDN)
+
+## Layout & pola section
+- Lebar konten maksimum, ritme section, anchor: <...>
+- Urutan section beranda: <...>
+
+## Komponen khas
+- <header, kartu, tombol, pencarian, pemutar, ... — perilaku interaksinya>
+
+## Animasi & mikro-interaksi
+- <transisi halaman, hover, reduced-motion, ...>
+
+## Model konten & cara update
+- Sumber konten: <file Markdown di Git / CMS / database>
+- Cara posting & deploy: <...>
+
+## Adaptasi untuk situs kita
+- Yang diambil: <teknik/pola>
+- Yang tidak disalin: <merek/aset/teks milik situs asal>
+```
+
+### 5. Catat di CHANGELOG.md
+
+Tambahkan entri singkat seperti:
+`- Tambah kartu gaya: <nama> (<slug>) — deskripsi singkat inti gaya yang diambil.`
+
+## Batasannya
+
+- Ambil teknik, layout, pola interaksinya.
+- **Tidak boleh** disalin merek/aset situs referensi mentah-mentah:
+  logo, nama, teks artikel, foto orang, palet tema resmi.
+- Fokus pada yang bisa diterjemahkan ke variabel CSS token dan struktur
+  HTML yang akan dibilahkan di proyek baru.

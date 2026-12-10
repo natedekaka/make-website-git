@@ -31,18 +31,11 @@ draft: false           # true = tidak terbit (pratinjau lokal saja)
 ---
 ```
 
-Kerangka isi lengkapnya ada di `../templates/article-template.md`
-(Tujuan Pembelajaran → Prasyarat → Materi → Contoh → Latihan →
-Rangkuman → Referensi). Setiap artikel wajib memuat atribusi sumber bila
-mengambil bahan dari buku/web lain.
-
-## Taksonomi awal (konfirmasikan ke kurikulum sekolah saat intake)
+### Taksonomi awal (konfirmasikan ke kurikulum sekolah saat intake)
 
 Elemen Capaian Pembelajaran Informatika yang lazim dipakai sebagai
 payung topik (Kurikulum Merdeka ± Fase E untuk kelas X, Fase F untuk
 kelas XI–XII) — **daftar ini contoh awal, bukan keputusan final**:
-dokumen kurikulum sekolah yang dipakai adalah sumber kebenarannya dan
-wajib ditanyakan pada intake langkah 1.
 
 - Kelas X (Fase E): Berpikir Komputasional, Teknologi Informasi dan
   Komunikasi, Sistem Komputer.
@@ -53,14 +46,14 @@ wajib ditanyakan pada intake langkah 1.
 Struktur folder situs mengikuti `kelas` pada frontmatter, bukan nama
 elemen — elemen cukup menjadi nilai `topik`.
 
-## Calon isi pertama: konversi aset existing pengguna bila ada
+### Calon isi pertama: konversi aset existing pengguna bila ada
 
 Contoh dari mesin penulis skill: materi kelas XI di
 `~/Work/bahan-belajar-informatika-xi/` sudah tersegmentasi menjadi
 `src/part1.md`, `src/part2.md`, `src/part3.md` (+ hasil `.html`/`.pdf`
 dari `build.py`). Di mesin pengguna lain, cari materi sejenis —
-lokasinya **ditanyakan pada intake, jangan diasumsikan sama**.
-Rencana migrasi generiknya bila disetujui pada tahap pembuatan website:
+lokasinya **ditanyakan pada intake, jangan diasumsikan sama**. Rencana
+migrasi generiknya bila disetujui pada tahap pembuatan website:
 
 1. Baca ketiga file sumber, pecah per subtopik menjadi artikel-artikel
    `content/artikel/<bulan>/`, lengkapi frontmatter-nya.
@@ -69,7 +62,27 @@ Rencana migrasi generiknya bila disetujui pada tahap pembuatan website:
 3. Artikel lama hasil konversi ditandai `level` & `estimasi` dari
    bahan aslinya; jangan menulis ulang isi materi dari nol.
 
-## Peta halaman beranda (pola omarchy.org → versi guru)
+### Fitur v2 tambahan: tata letak & gaya modern
+
+- **CSS Nesting di artikel**: contoh kode dalam artikel bisa memakai
+  selector bersarang `.card { & .title { ... } }` untuk dokumentasi internal;
+  di build output akan di-transpile ke CSS umum.
+- **Container queries awareness**: jika artikel membutuhkan komponen yang
+  responsif berdasarkan lebar komponen (bukti soal, kuis interaktif),
+  variasi desain harus mengingat container queries sebagai opsi alternatif
+  pada masa depan — tapi dalam praktik v1 tetap gunakan mobile-first.
+- **prefers-reduced-motion**: setiap artikel yang memakai animasi harus
+  mempertimbangkan `prefers-reduced-motion` di root `:root` dan menggunakan
+  animasi yang disesuaikan atau dinonaktifkan.
+- **Aspect ratio gambar**: setiap gambar di artikel harus memiliki dimensi
+  eksplisit dan gunakan `aspect-ratio: 16 / 9` (atau rasio lain) di CSS,
+  bersama `object-fit: cover` untuk crops yang konsisten. Hindari CLS.
+- **Tema toggle (opsional)**: artikel bisa merujuk pada sistem tema toggle
+  situs (localStorage `site-theme`) yang menerapkan variabel CSS `--color-bg`,
+  `--color-text` di seluruh halaman. Bila topik artikel berkaitan dengan
+  desain visual, tunjukkan cara toggle tema bekerja.
+
+### Peta halaman beranda (pola omarchy.org → versi guru)
 
 | Pola omarchy.org | Versi situs pembelajaran |
 |---|---|
@@ -80,12 +93,13 @@ Rencana migrasi generiknya bila disetujui pada tahap pembuatan website:
 | Unduhan ISO | Unduhan LKPD & bahan PDF |
 | Angka statistik | Jumlah artikel per kelas/topik (digenerate) |
 | Testimoni/tim/patron | Opsional: kutipan siswa, tentang guru — hanya bila isinya nyata |
+| **Fitur v2**: Pemilih tema & toggle gelap/terang | Tersimpan lokal, diterapkan via variabel CSS |
 
 Fitur v1 yang dianjurkan: pencarian artikel client-side (Pagefind),
 daftar isi otomatis per artikel, artikel terkait se-tag, RSS, dan
 tampilan mobile nyaman untuk dibaca siswa dari ponsel.
 
-## SOP posting artikel baru
+### SOP posting artikel baru
 
 1. Guru memberi agent: topik + bahan mentah (draf sendiri, catatan, atau
    materi existing), atau cukup topik dan meminta draf disusun agent.
@@ -99,6 +113,10 @@ tampilan mobile nyaman untuk dibaca siswa dari ponsel.
    `github-publishing.md`.)
 5. Perbaikan isi kemudian hari: edit file yang sama, naikkan `updated` —
    histori Git berfungsi sebagai arsip revisi.
+
+*Catatan v2:* Pada langkah 2, agent juga memastikan kode contoh dalam
+artikel memakai kode bersarang yang valid dan gambar memiliki `aspect-ratio`
+dan `object-fit: cover` dalam variabel CSS yang akan diterapkan saat build.
 
 ## Batas jujur model statis untuk kebutuhan guru
 
