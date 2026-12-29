@@ -9,6 +9,8 @@ kosong.
 
 - [ ] `npm run build` sukses tanpa error (peringatan diperiksa satu
       per satu, bukan diabaikan).
+- [ ] Jika ada konten/aset baru yang tidak muncul saat dev server, restart
+      `npm run dev` dan hard refresh sebelum menyimpulkan bug.
 - [ ] Perintah cek yang tersedia di proyek hijau: lint / typecheck /
       test bila proyek menyediakannya.
 - [ ] `dist/` berisi `index.html`, halaman artikel, `rss.xml`,
@@ -30,6 +32,10 @@ kosong.
 - [ ] Semua tautan internal & eksternal hidup; anchor section bekerja.
 - [ ] Gambar tampil dengan dimensi benar (tidak meloncat), `alt`
       bermakna — diagram wajib punya penjelasan teks pendamping.
+- [ ] Path gambar (`image` frontmatter / `<img src>`) benar-benar ada di
+      `public/` atau URL valid; file SVG cover/diagram tervalidasi XML
+      well-formed (mis. `&` di-escape jadi `&amp;`) sehingga bisa dirender
+      browser.
 - [ ] **Aspek ratio gambar**: setiap `<img>` memiliki `aspect-ratio` yang
       konsisten (biasanya 16/9) dan `object-fit: cover` bekerja sesuai
       harapan di desktop & mobile.

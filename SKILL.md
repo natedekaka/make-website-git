@@ -1,19 +1,8 @@
 ---
 name: make-website-git
 description: >
-  Panduan membuat website statis (personal, landing page, portofolio, situs
-  artikel pembelajaran) yang di-hosting di GitHub — repo publik,
-  GitHub Actions membangun situsnya, GitHub Pages menyajikannya, konten
-  berupa file Markdown di repo (pola omarchy.org). Default stack: Astro 4 +
-  Tailwind CSS v4 (SSG, islands seperlunya); HTML/CSS/JS murni bila situsnya
-  sangat sederhana. Gunakan bila pengguna meminta: membuat website, website
-  pribadi/blog guru, artikel pembelajaran yang dipublish online, landing
-  page, "tirukan tampilan website X" (mis. omarchy.org), deploy ke GitHub
-  Pages, atau posting artikel via file. Batas tegal: bila situs buteh
-  login, database, komentar, presensi, atau CRUD multi-pengguna, arahkan ke
-  skill laravel-webapp — jangan dibangun di skill ini. Triggers: buat
-  website, bikin situs, website pribadi, blog statis, GitHub Pages,
-  artikel pembelajaran online, tiru gaya omarchy.org, landing page.
+  Buat website statis (personal/landing/portofolio/artikel pembelajaran) di-host di GitHub (repo publik, GitHub Actions build, GitHub Pages). Default: Astro (SSG, versi stabil) + Tailwind CSS v4; HTML/CSS/JS murni untuk situs sangat sederhana. Bukan untuk situs dengan login/database/komentar/CRUD dinamis (arahkan ke laravel-webapp). Trigger: buat website/situs/blog statis, GitHub Pages, artikel pembelajaran online, tiru gaya omarchy.org, landing page.
+
 ---
 
 # Skill: Make Website Git (Statis di GitHub)
@@ -90,11 +79,11 @@ format di `references/styles/README.md`, dan catat penambahannya di
 
 ### 4. Scaffold proyek
 
-- Default: **Astro 4 + Tailwind CSS v4 + TypeScript** di folder kerja
+- Default: **Astro (SSG, versi stabil) + Tailwind CSS v4 + TypeScript** di folder kerja
   pengguna (mis. `~/Work/<nama-situs>/` di mesin penulis; detail perintah &
   struktur di `references/stacks.md`). Interaktivitas seperlunya saja sebagai
   *islands* (tema, pencarian); sisanya HTML statis hasil build.
-  *Baru*: gunakan **CSS nesting** dan **container queries** di komponen
+  *Baru*: gunakan **CSS nesting** dan (opsional) **container queries** di komponen
   Tailwind untuk layout yang lebih fleksibel tanpa framework tambahan.
 - Pilihan ringan: **HTML/CSS/JS murni** (tanpa langkah build) bila isi
   situs sangat sederhana — tetap bisa di-deploy sebagai GitHub Pages
@@ -114,6 +103,10 @@ format di `references/styles/README.md`, dan catat penambahannya di
 - Tulis halaman per section mengikuti peta section di kartu gaya.
 - Artikel pembelajaran: ikuti skema frontmatter & struktur isi di
   `references/learning-articles.md`, sertakan atribusi sumber.
+- Pastikan setiap `image` di frontmatter menunjuk ke file yang benar-benar ada
+  di `public/` (atau URL valid). Untuk SVG cover/diagram, validasi XML
+  well-formed sebelum publish (contoh: `&` harus `&amp;`) — SVG bisa merespons
+  200 tapi gagal dirender browser bila tidak valid.
 - Daftarkan artikel dari koleksi file secara otomatis (listing, arsip
   per kelas/tag, RSS) — jangan menulis daftar artikel secara manual di
   HTML.
@@ -128,6 +121,13 @@ Jalankan checklist `references/qa-checklist.md` bagian lokal: build dan
 dev server sukses, periksa desktop & mobile, tautan & gambar, judul/meta,
 kontras & fokus keyboard, kode contoh bisa dijalankan bila ada. Perbaiki
 sampai bersih sebelum lanjut.
+
+Catatan praktis:
+- Jika menambah konten/aset baru saat dev server jalan lalu tidak muncul,
+  restart `npm run dev` dan hard refresh browser.
+- Validasi SVG cover/diagram (XML well-formed) sebelum menganggap gambar "rusak
+  di CSS"; server bisa mengirim `image/svg+xml` 200 tetapi browser menolak SVG
+  yang tidak valid.
 
 *Penambahan baru di checklist:* verifikasi **container queries** aktif jika
 komponen menggunakan `container-type: inline-size`; cek **focus-visible**
@@ -168,7 +168,7 @@ menggunakan caret range yang kompatibel.
   dan gunakan `@container` di komponen untuk tata letak yang responsif
   berdasarkan lebar komponen, bukan viewport penuh. *Catatan:* container
   queries membutuhkan pengaturan `Astro --experimental-flag` atau
-  Tailwind plugin manual pada versi transisi; dalam praktiknya saat ini
+  konfigurasi/tooling tertentu; dalam praktiknya
   disarankan untuk design yang mobile-first sederhana jika container
   queries belum aktif di environment build.
 
@@ -177,8 +177,8 @@ menggunakan caret range yang kompatibel.
 - **Sub-grid**: gunakan `grid: subgrid` pada child container untuk melanjutkan
   tata letak induk tanpa membuat gap berbelok. *Digunakan pada section
   grid di halaman beranda situs pembelajaran.*
-- **Aspect-ratio nativa**: gambar artikel gunakan `aspect-widh: 16 / 9` di
-  variabel CSS, ditambah `object-cover` untuk crops yang konsisten.
+- **Aspect-ratio nativa**: gambar artikel gunakan `aspect-ratio: 16 / 9` di
+  variabel CSS, ditambah `object-fit: cover` untuk crop yang konsisten.
   Hindari library berat untuk hitungan proporsi gambar.
 - **Sistem tema dinamis**: selain mode terang/gelap berdasarkan
   `prefers-color-scheme`, tambahkan tombol/manual toggle yang menyimpan
@@ -189,7 +189,7 @@ menggunakan caret range yang kompatibel.
 
 ### Kode & Performansi
 
-- **Native import map**: proyek Astro 4 menambahkan `<script type="importmap">`
+- **Native import map**: proyek Astro modern dapat menambahkan `<script type="importmap">`
   di `head` untuk manajemen modulen JS yang lebih jelas tanpa bundler
   kompleks.
 - **Core Web Vitals monitoring**: build menghasilkan `performance.json`

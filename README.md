@@ -3,7 +3,7 @@
 Skill agent (OpenCode/Claude-compatible, format `SKILL.md`) untuk membuat
 **website statis yang di-hosting di GitHub** — repo publik, GitHub
 Actions membangun situsnya, GitHub Pages menyajikannya, konten berupa
-file Markdown di repo (pola omarchy.org). Default stack: **Astro 4 +
+file Markdown di repo (pola omarchy.org). Default stack: **Astro (SSG, versi stabil) +
 Tailwind CSS v4** (SSG, islands seperlunya); HTML/CSS/JS murni bila
 situsnya sangat sederhana. Spesialisasi utamanya: situs artikel pembelajaran Informatika SMA.
 
@@ -53,12 +53,13 @@ penambahan dicatat di `CHANGELOG.md`.
 
 **Fitur unggulan v2 (ditafsel di SKILL.md dan referensinya):**
 
-- **CSS nesting**: selector bersarang `.card { & .title { ... } }` otomatis di-transpile ke CSS umum saat build (Tailwind CSS v4 + Astro 4).
+- **CSS nesting**: selector bersarang `.card { & .title { ... } }` otomatis di-transpile ke CSS umum saat build (Tailwind CSS v4 + Astro modern).
+- **Validasi aset SVG**: pastikan SVG cover/diagram XML well-formed (mis. `&` jadi `&amp;`) dan path `image` frontmatter ada di `public/`.
 - **Container queries (opsional)**: `container-type: inline-size` di root `:root` + `@container` di stylesheet untuk layout responsif berdasarkan lebar komponen.
 - **Sistem tema toggle**: tombol/manual toggle menyimpan pilihan ke `localStorage` kunci `site-theme` dan menerapkan melalui variabel CSS `--color-bg`, `--color-text` di seluruh halaman.
 - **`aspect-ratio` native**: tiap `<img>` gunakan `aspect-ratio: 16 / 9` di variabel CSS + `object-fit: cover` untuk crops konsistent; hindari CLS (Cumulative Layout Shift).
 - **`prefers-reduced-motion` sistemik**: root `:root { -- ReducedMotion: reduce; }` lalu `@media (prefers-reduced-motion: reduce) { ... }` mematikan animasi non-essential di seluruh situs.
-- **Import map bawaan Astro 4**: `<script type="importmap">` di `head` untuk manajemen modulen JS yang lebih jelas.
+- **Import map bawaan Astro modern**: `<script type="importmap">` di `head` untuk manajemen modulen JS yang lebih jelas.
 - **Core Web Vitals monitoring**: build menghasilkan `performance.json` ringkasan (LCP, CLS, FID) — periksa output lalu catat ke checklist QA.
 - **Gambar WebP/AVIF otomatis**: Astro mengubah `<img>` ke format modern dengan fallback JPEG/PNG; gunakan `placeholder` dan `loading="lazy"` bawaan.
 

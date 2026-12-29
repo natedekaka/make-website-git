@@ -8,12 +8,12 @@ bukan yang paling baru.
 
 | Stack | Pakai bila | Hosting target | Catatan |
 |---|---|---|---|
-| **Astro 4 + Tailwind CSS v4** ⭐ default | Landing/situs artikel/blog yang "hidup": konten dari file Markdown, banyak halaman, perlu pencarian/tema interaktif | GitHub Pages via GitHub Actions build | Persis pola omarchy.org; konten dibaca saat build, hasil akhir HTML statis; fitur v2: CSS nesting, container queries (jika aktif), tema toggle, aspect-ratio native |
+| **Astro (SSG, stabil) + Tailwind CSS v4** ⭐ default | Landing/situs artikel/blog yang "hidup": konten dari file Markdown, banyak halaman, perlu pencarian/tema interaktif | GitHub Pages via GitHub Actions build | Persis pola omarchy.org; konten dibaca saat build, hasil akhir HTML statis; fitur v2: CSS nesting, container queries (jika aktif), tema toggle, aspect-ratio native |
 | **HTML/CSS/JS murni** | Situs sangat sederhana (1–3 halaman, tanpa artikel dari file), atau menghindari Node sama sekali | GitHub Pages langsung dari folder/branch | Tanpa build step; artikel dikelola manual di HTML — cepat lelah untuk blog |
 | Next.js / React penuh | Aplikasi web kompleks di sisi klien (state berat, routing aplikasi) | Perlu pertimbangan khusus | Overkill untuk landing/artikel; jangan dipilih hanya karena "modern" |
 | Laravel + Blade | Butuh login, database, komentar, presensi, CRUD multi-pengguna | Server pengguna — **bukan** skill ini | Dikerjakan skill backend seperti `laravel-webapp` bila tersedia di mesin pengguna; di sini cukup arahkan |
 
-## Mode default: Astro 4 + Tailwind CSS v4 (pola omarchy.org)
+## Mode default: Astro (SSG) + Tailwind CSS v4 (pola omarchy.org)
 
 Alasan default ini dipegang: keluaran build-nya HTML statis murni
 (cepat, aman, murah — cocok GitHub Pages), kontennya file Markdown di
@@ -59,7 +59,7 @@ Periksa `node -v` di mesin pengguna (butuh Node LTS modern — versi 24 seperti 
 └── .github/workflows/pages.yml
 ```
 
-### Pedoman teknis mode Astro 4
+### Pedoman teknis mode Astro + Tailwind
 
 - **Token dulu**: definisikan variabel CSS semantik
   (`--color-bg`, `--color-surface`, `--color-text`,
@@ -91,7 +91,7 @@ Periksa `node -v` di mesin pengguna (butuh Node LTS modern — versi 24 seperti 
   komponen melalui variabel CSS.
 - **i18n**: hanya bila diminta eksplisit (omarchy.org melakukannya
   dengan 29 situs bahasa — itu proyek tersendiri, bukan v1).
-- **Import Map**: Astro 4 menambah `<script type="importmap">` di `head`
+- **Import Map**: Astro modern dapat menambah `<script type="importmap">` di `head`
   untuk manajemen modulen JS yang lebih jelas.
 
 ## Mode ringan: HTML/CSS/JS murni

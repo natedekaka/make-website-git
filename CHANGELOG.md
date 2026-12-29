@@ -68,6 +68,13 @@ Keputusan pendamping v1 (dari persetujuan pemilik skill):
 - Referensi diperbarui: `references/stacks.md`, `references/qa-checklist.md`, `references/learning-articles.md`, `references/analyze-reference.md` semua diperbaharui untuk v2.
 - SKILL.md diperbarui: aturan keras, workflow, dan fitur unggulan v2 ditambahkan.
 
+## v2.1 — 2026-12-30 — Pelajaran validasi aset & generalisasi versi
+
+- SVG cover/diagram wajib tervalidasi XML well-formed sebelum publish (contoh kasus nyata: `&` harus `&amp;`); server bisa mengirim `200 image/svg+xml` tetapi browser menolak SVG yang tidak valid.
+- Workflow/QA ditambah: cek path `image` frontmatter benar-benar ada di `public/`/URL valid; jika konten/aset baru tidak muncul saat dev server, restart `npm run dev` + hard refresh.
+- Referensi versi digeneralisasi dari "Astro 4" ke "Astro (SSG, versi stabil)" agar tidak cepat basi; tetap mempertahankan pola Astro SSG + Tailwind CSS v4.
+- Perbaikan typo: `aspect-widh` → `aspect-ratio`.
+
 ## Rencana fase 2 (belum dikerjakan)
 
 - Template starter Astro minimal di `templates/starter/` (situs artikel
